@@ -1,35 +1,5 @@
 /* Film & Photography page styles. Colors, fonts, header, nav, and footer live in main.css */
 
-/* Filter buttons */
-#filters{
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-xl);
-}
-/* Descendant combinator: the filter buttons above the gallery */
-#filters button{
-    background-color: transparent;
-    color: var(--link);
-    border: 2px solid var(--link);
-    padding: 0.5em 1em;   /* em so the padding scales with the button text */
-    border-radius: var(--radius-pill);
-    font-family: inherit;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: 0.2s;
-}
-#filters button:hover{
-    background-color: var(--teal);
-    color: var(--cream);
-}
-#filters button.active{
-    background-color: var(--teal-dark);
-    color: var(--gold);
-    border-color: var(--teal-dark);
-}
-
 /* Gallery grid: min() lets a card shrink below 300px on very small phones */
 .grid{
     display: grid;
@@ -61,9 +31,9 @@
     width: 100%;
     border: none;
 }
-.grid iframe,
-.grid img{
-    aspect-ratio: 16 / 9;   /* keeps the video and photo the same shape */
+.grid article iframe,
+.grid article img{
+    aspect-ratio: 16 / 9;   /* keeps every card's video the same shape */
     height: auto;
     object-fit: cover;
 }
@@ -94,6 +64,24 @@
 .grid article button:hover{
     background-color: var(--teal);
     color: var(--cream);
+}
+
+/* Photography: each photo keeps its own shape instead of being cropped to 16:9 */
+.photo-grid{
+    align-items: start;   /* a tall photo doesn't stretch the shorter ones in its row */
+}
+.photo-grid .section-intro{
+    grid-column: 1 / -1;
+    text-align: center;
+}
+.photo-grid figure{
+    margin: 0;
+    background-color: var(--teal-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+.photo-grid figcaption{
+    margin: var(--space-xs) var(--space-md) var(--space-md);
 }
 
 /* Project type tag: em so the pill scales with the text it sits in */

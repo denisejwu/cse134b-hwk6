@@ -17,8 +17,7 @@
     padding-bottom: var(--space-lg);
     color: var(--gold);
 }
-/* Descendant combinator: the hobbies photo inside the bio */
-.bio-text img{
-    display: block;
-    margin: 0 auto;
+/* Links on the dark teal bio: cream keeps them readable (the site's teal link color would disappear) */
+.bio-text a{
+    color: var(--cream);
 }

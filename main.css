@@ -157,8 +157,7 @@ nav a:hover{
 
 
 /* Descendant combinator: the logo and thumbnail images inside links fade slightly on hover */
-a:hover img,
-a:hover svg{
+a:hover img{
     opacity: 0.85;
 }
 

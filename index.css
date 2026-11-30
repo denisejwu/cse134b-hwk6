@@ -48,9 +48,8 @@ form{
     gap: var(--space-sm);
     padding-right: 10rem;   
 }
-/* Descendant combinator: the outlined links in the intro and in the footer */
-.intro-actions a,
-#info-links a{
+/* Descendant combinator: the outlined links in the intro */
+.intro-actions a{
     color: var(--link);
     border: 2px solid var(--link);
     padding: 0.625em 1.125em;
@@ -65,8 +64,7 @@ form{
     text-decoration: none;
 }
 .intro-actions a:hover,
-.project-action a:hover,
-#info-links a:hover{
+.project-action a:hover{
     background-color: var(--teal);
     color: var(--cream);
     text-decoration: none;
@@ -96,9 +94,20 @@ form{
 #featured h2{
     text-align: center;
 }
-#featured img{
-    display: block;
-    margin: 0 auto;
+/* Project cards: as many columns as fit, one column on phones */
+.featured-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+.featured-grid article{
+    background-color: var(--teal-card);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+}
+.featured-grid h3{
+    margin-top: 0;
 }
 
 /* Project type tag: em so the pill scales with the heading it sits in */
@@ -112,107 +121,14 @@ project-type{
     font-weight: bold;
 }
 
-/* footer: on the home page it holds the whole contact section */
-#contact{
-    padding: 0;
-    text-align: left;
-}
-/* Child combinator (>): only the heading and paragraph sitting directly in the footer,
-   not the ones nested inside the message form */
-#contact > h2,
-#contact > p,
-#info-links{
-    margin-left: var(--space-lg);
-    margin-right: var(--space-lg);
-}
-#info-links{
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--space-sm);
-}
-
-.message-form{
-    margin-top: var(--space-lg);
-    margin-bottom: 0;
-    padding: var(--space-xl);
-    background-color: var(--teal-dark);
-    color: var(--gold);
-}
-#hire-from{
-    max-width: 500px;
-    margin: 0 auto;
-}
-/* Adjacent sibling combinator (+): the copyright line right after the contact form */
-#hire-from + p{
-    text-align: center;
-}
-
-/* The box around the form */
-.message-form fieldset{
-    border: 2px solid var(--gold);
-    border-radius: var(--radius-lg);
-    padding: var(--space-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-}
-
-.message-form legend{
-    padding: 0 var(--space-xs);
-    font-weight: bold;
-}
-
-/* Attribute selectors: the name and email text boxes (picked by their type attribute), plus the textarea */
-.message-form input[type="text"],
-.message-form input[type="email"],
-.message-form textarea{
-    padding: 0.625em;
-    border: none;
-    border-radius: var(--radius);
-    background-color: var(--cream);
-    color: var(--brown);
-    font-family: inherit;
-    font-size: 1rem;
-}
-
-.message-form textarea{
-    min-height: 120px;
-    resize: vertical;   /* lets people drag it taller, not wider */
-}
-
-/* Attribute selector: the Send button (the input with type="submit") */
-.message-form input[type="submit"]{
-    margin-top: var(--space-xs);
-    padding: 0.625em 1.125em;
-    border: 2px solid var(--gold);
-    border-radius: var(--radius);
-    background-color: var(--gold);
-    color: var(--teal-dark);
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-}
-.message-form input[type="submit"]:hover{
-    background-color: var(--cream);
-    border-color: var(--cream);
-}
-
-#hire-me{
-    text-align: center;
-    font-size: 1.25rem;
-}
-
 /* Narrow screens: center the button rows and tighten the dark sections */
 @media (max-width: 600px){
     .intro-actions,
-    .project-action,
-    #info-links{
+    .project-action{
         justify-content: center;
         padding-right: 0;
     }
-    #featured,
-    .message-form{
+    #featured{
         padding: var(--space-md);
     }
 }

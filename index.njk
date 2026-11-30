@@ -17,68 +17,45 @@ scripts:
     </dialog>
 
     <section id="intro">
-      <img class="my-pic" src="images/headshot.jpg" alt="Denise Wu Mendez smiling outdoors" width="300">
+      <img class="my-pic" src="images/headshot.jpg" alt="Denise Wu Mendez smiling in front of a white wooden wall" width="300" height="311">
       <h1>Denise Wu Mendez</h1>
-      <p class="job-titles">UX/Product Designer &amp; Front-End Developer | <span> Seeking Summer 2027 internships</span></p>
-      <p class="intro-text">Short intro about you goes here.</p>
+      <p class="job-titles">UX/Product Designer &amp; Front-End Developer | <span> Seeking Summer 2027 internships</span> | <span> Seeking full-time jobs </span></p>
+      <p class="intro-text">I'm a Computer Science student at UC San Diego (graduating June 2027) who designs and builds user-centered web apps, from user research and prototypes in Figma to front ends in JavaScript and TypeScript.</p>
       <section class="intro-actions">
         <a href="about.html">More about me</a>
-        <button  type="button">Resume</button>
+        <a href="portfolio.html"> View my projects</a>
+        <a href="form-with-js.html">Contact Me </a>
       </section>
       
     </section>
 
     <section id="featured">
       <h2>Featured Projects</h2>
-      
-      <article>
-        <a href="project1.html">
-          <img id="project1-thumb" src="images/project1-thumb.jpg" alt="Screenshot of Project 1 home screen" width="250">
-        </a>
-        <h3>Project 1 Title  <span><project-type>Tech</project-type></span></h3>
-       
-        <p>One-line summary of the project.</p>
 
-        <section class="project-action">
-            <a href="project1.html">More Information</a>
-        </section>
-       
-      </article>
+      <div class="featured-grid">
+        <article>
+          <h3>MIVO</h3>
+          <p><project-type>UX + Development</project-type></p>
+          <p>An app that solves communication problems for student dance organizations.</p>
+        </article>
 
-      <!-- Copy the article above for each project -->
+        <article>
+          <h3>SuperBlast</h3>
+          <p><project-type>Team Development</project-type></p>
+          <p>An educational math game for elementary students, built in TypeScript and Node.js with a team of seven.</p>
+        </article>
+
+        <article>
+          <h3>Social App UX Research</h3>
+          <p><project-type>UX Research</project-type></p>
+          <p>Team user research to find ways a social app could improve interaction and engagement.</p>
+        </article>
+      </div>
+
+      <p class="project-action"><a href="portfolio.html">See all projects</a></p>
     </section>
     <button type="button" id="compact-toggle" hidden>Hide details</button>
     <project-panel>
       <noscript><p>Enable Javascript to load live facts in this widget.</p></noscript>
     </project-panel>
   </main>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Denise Wu Mendez<br>
-      Email: dwumendez@ucsd.edu</p>
-    
-    <section id="info-links">
-      <a href="https://www.linkedin.com/in/denisewumendez/" target="_blank">LinkedIn</a>
-      <a href="https://github.com/denisejwu" target="_blank">GitHub</a>
-    </section>
-   
-    <section class="message-form">
-      <p id="hire-me"><strong>Hire me for your next project!</strong></p>
-
-      <form id="hire-from" action="about.html">
-        <fieldset>
-          <legend>Send me a message</legend>
-          <label for="name">Name:</label>
-          <input type="text" id="name" name="name" required>
-          <label for="email">Email:</label>
-          <input type="email" id="email" name="email" required>
-          <label for="message">Message:</label>
-          <textarea id="message" name="message" required></textarea>
-          <input type="submit" value="Send">
-        </fieldset>
-      </form>
-    
-    </section>
-    
-  </section>

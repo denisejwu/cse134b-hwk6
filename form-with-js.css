@@ -10,6 +10,33 @@ main{
     padding: 1.5rem;
 }
 
+/* Heading, contact details, and form share one centered column */
+main > h1,
+main > h2,
+#contact-info{
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* LinkedIn and GitHub as outlined buttons */
+#info-links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+#info-links a{
+    color: var(--link);
+    border: 2px solid var(--link);
+    padding: 0.625em 1.125em;
+    border-radius: var(--radius);
+    text-decoration: none;
+}
+#info-links a:hover{
+    background-color: var(--teal);
+    color: var(--cream);
+}
+
 /* Normal state: every field gets the same 2px border so nothing shifts later */
 input, textarea{
     border: 2px solid var(--field-border);

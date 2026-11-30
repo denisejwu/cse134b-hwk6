@@ -1,7 +1,7 @@
 ---
 permalink: form-with-js.html
 layout: layouts/base.njk
-title: Contact Form | DJZ Studios
+title: Contact | DJZ Studios
 styles:
   - form-with-js.css
 scripts:
@@ -9,7 +9,18 @@ scripts:
 ---
 
   <main>
-  <h1>Contact Form</h1>
+    <h1>Contact</h1>
+
+    <section id="contact-info">
+      <p>Denise Wu Mendez<br>
+        Email: <a href="mailto:dwumendez@ucsd.edu">dwumendez@ucsd.edu</a></p>
+      <p id="info-links">
+        <a href="https://www.linkedin.com/in/denisewumendez/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/denisejwu" target="_blank">GitHub</a>
+      </p>
+    </section>
+
+    <h2>Send me a message</h2>
     <form action="https://httpbin.org/post" method="post">
       <label for="name" >Name: (required)</label>
       <input type="text" id="name" name="name"  autocomplete="name" aria-describedby="name-error" minlength="1" maxlength="100" required>
