@@ -1,45 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home | DJZ Studios</title>
-  <link rel="icon" href="images/favicon.png">
-  <link rel="stylesheet" href="project-panel.css">
-  <!-- Analytics placeholder: replace GTM-XXXXXXX with a real Google Tag Manager ID -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-XXXXXXX"></script>
-  <link rel="stylesheet" href="main.css">
-  <link rel="stylesheet" href="index.css">
-  <script src="theme.js" defer></script>
-  <script src="project-panel.js" defer></script>
-
-</head>
-<body>
-  <noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" width="0" height="0" hidden></iframe>
-  </noscript>
-
-  <header>
-    <a href="index.html">
-      <svg width="80" height="80" viewBox="0 0 80 80" role="img" aria-labelledby="logo-title">
-        <title id="logo-title">DJZ Studios home</title>
-        <circle cx="40" cy="40" r="36" fill="black" stroke="gray" stroke-width="4"/>
-        <text x="40" y="48" text-anchor="middle" font-family="sans-serif" font-size="22" fill="white">DJZ</text>
-      </svg>
-    </a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="film.html">Film &amp; Photography</a>
-      <a href="about.html">About</a>
-      <a href="index.html#contact">Contact</a>
-      <a href="form-no-js.html">Contact Form</a>
-      <a href="form-with-js.html">Contact Form (JS)</a>
-    </nav>
-    <button type="button" id="theme-toggle" hidden>Switch to dark theme</button>
-  </header>
-  
-
+---
+layout: layouts/base.njk
+title: Home | DJZ Studios
+styles:
+  - index.css
+  - project-panel.css
+scripts:
+  - project-panel.js
+---
 
   <main>
     <dialog open>
@@ -99,7 +66,7 @@
     <section class="message-form">
       <p id="hire-me"><strong>Hire me for your next project!</strong></p>
 
-      <form id="hire-from" action="/about.html">
+      <form id="hire-from" action="about.html">
         <fieldset>
           <legend>Send me a message</legend>
           <label for="name">Name:</label>
@@ -115,6 +82,3 @@
     </section>
     
   </section>
-  {% include "footer.njk" %}
-</body>
-</html>

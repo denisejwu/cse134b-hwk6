@@ -1,23 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Form Example</title>
-  <!--Link to external file -->
-  <link rel="stylesheet" href="main.css">
- <link rel="stylesheet" href="form-with-js.css">
-  <script src="theme.js" defer></script>
-
- 
-</head>
-<body>
-  <header>
-    <h1>Form Example</h1>
-    <button type="button" id="theme-toggle" hidden>Switch to dark theme</button>
-  </header>
+---
+permalink: form-with-js.html
+layout: layouts/base.njk
+title: Contact Form | DJZ Studios
+styles:
+  - form-with-js.css
+scripts:
+  - form.js
+---
 
   <main>
+  <h1>Contact Form</h1>
     <form action="https://httpbin.org/post" method="post">
       <label for="name" >Name: (required)</label>
       <input type="text" id="name" name="name"  autocomplete="name" aria-describedby="name-error" minlength="1" maxlength="100" required>
@@ -50,6 +42,3 @@
       <button type="submit">Submit</button>
     </form>
   </main>
-   <script src="form.js" defer></script>
-</body>
-</html>
