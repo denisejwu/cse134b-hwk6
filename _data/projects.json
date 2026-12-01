@@ -16,6 +16,7 @@
     "title": "SuperBlast",
     "type": "Team Development",
     "when": "Fall 2026 – Present",
+    "repo": "lorenzollama/CSE-110-Group-6",
     "summary": "A spaceship-themed math game for elementary students.",
     "details": [
       "Worked on a seven-person development team, each building different parts of the game",
@@ -28,11 +29,25 @@
     "title": "Trinity",
     "type": "UX Research",
     "when": "Fall 2026 – Present",
+    "repo": "denisejwu/COGS123-trinketTrading",
     "summary": "A social app for a niche community to trade items.",
     "details": [
       "Worked on a 4-person research team, each investigating different social and computing aspects",
       "Built a live, AI-assisted prototype to test with real users",
       "Interviewed users about their take on the app"
+    ]
+  },
+  {
+    "slug": "portfolio-website",
+    "title": "DJZ Studios Portfolio Website",
+    "type": "Design + Development",
+    "when": "Fall 2026 – Present",
+    "repo": "denisejwu/cse134b-hwk6",
+    "summary": "This site: a responsive portfolio built with Eleventy, with pages generated from data and live GitHub info.",
+    "details": [
+      "Designed the layout, color palette, and typography for the site",
+      "Built the site with the Eleventy static site generator, generating project pages from data.",
+      "Implemented responsive design for mobile and desktop"
     ]
   }
   

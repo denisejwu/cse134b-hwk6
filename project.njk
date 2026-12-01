@@ -9,6 +9,9 @@ eleventyComputed:
   title: "{{ project.title }} | DJZ Studios"
 styles:
   - project.css
+  - repo-panel.css
+scripts:
+  - repo-panel.js
 ---
 <main>
   <p><a href="portfolio.html">← All projects</a></p>
@@ -28,4 +31,14 @@ styles:
       {% endfor %}
     </ul>
   </section>
+
+  {% if project.repo %}
+    <section>
+      <button type="button" id="details-toggle" hidden>Hide commit message</button>
+      <repo-panel repo="{{ project.repo }}">
+        <h2>Code on GitHub</h2>
+        <p><a href="https://github.com/{{ project.repo }}">View the code on GitHub</a></p>
+      </repo-panel>
+    </section>
+    {% endif %}
 </main>

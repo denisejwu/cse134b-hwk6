@@ -1,0 +1,26 @@
+/* The GitHub panel's look. Colors come from custom properties, with fallbacks if a page doesn't set them */
+repo-panel{
+    display: block;   /* custom elements are inline by default */
+    background-color: var(--repo-bg, #ffffff);
+    color: var(--repo-text, #333333);
+    border: 2px solid var(--repo-border, #1F4C4C);
+    border-radius: 12px;
+    padding: 1rem;
+}
+repo-panel a{
+    color: var(--repo-link, #008080);
+    margin-right: 1rem;
+}
+repo-panel button{
+    background-color: transparent;
+    color: var(--repo-link, #008080);
+    border: 2px solid var(--repo-link, #008080);
+    padding: 0.5em 1em;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+repo-panel button:disabled{
+    opacity: 0.6;   /* shows the button is waiting while a request is in progress */
+    cursor: wait;
+}
