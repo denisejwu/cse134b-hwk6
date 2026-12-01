@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "mivo",
+    "title": "MIVO",
+    "type": "UX + Development",
+    "when": "Fall 2026 – Present",
+    "summary": "An app that solves communication problems for student dance organizations.",
+    "details": [
+      "Designing and building an application that solves communication for student dance organizations",
+      "Translating user needs into requirements and a prioritized feature plan",
+      "Developing and testing features iteratively to improve usability"
+    ]
+  },
+  {
+    "slug": "superblast",
+    "title": "SuperBlast",
+    "type": "Team Development",
+    "when": "Fall 2026 – Present",
+    "summary": "A spaceship-themed math game for elementary students.",
+    "details": [
+      "Worked on a seven-person development team, each building different parts of the game",
+      "Designed the UI for the spaceship shooter game and the menu page",
+      "Built saving for level progress and high score"
+    ]
+  },
+  {
+    "slug": "trinity",
+    "title": "Trinity",
+    "type": "UX Research",
+    "when": "Fall 2026 – Present",
+    "summary": "A social app for a niche community to trade items.",
+    "details": [
+      "Worked on a 4-person research team, each investigating different social and computing aspects",
+      "Built a live, AI-assisted prototype to test with real users",
+      "Interviewed users about their take on the app"
+    ]
+  }
+  
+]

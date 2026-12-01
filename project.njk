@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: projects
+  size: 1
+  alias: project
+permalink: "project-{{ project.slug }}.html"
+eleventyComputed:
+  title: "{{ project.title }} | DJZ Studios"
+styles:
+  - project.css
+---
+<main>
+  <p><a href="portfolio.html">← All projects</a></p>
+  <h1>{{ project.title }}</h1>
+  <p>{{ project.type }} | {{ project.when }}</p>
+
+  <section>
+    <h2>Overview</h2>
+    <p>{{ project.summary }}</p>
+  </section>
+
+  <section>
+    <h2>What I did</h2>
+    <ul>
+      {% for item in project.details %}
+      <li>{{ item }} </li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>

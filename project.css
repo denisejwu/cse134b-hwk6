@@ -20,24 +20,3 @@ main img{
     margin: var(--space-md) auto;
 }
 
-/* Back to Portfolio form sits on the same line as the Next Project button */
-main > form{
-    display: inline-block;
-    margin: 0 var(--space-xs) var(--space-xl) var(--space-lg);
-}
-main > form button,
-main > button{
-    background-color: transparent;
-    color: var(--link);
-    border: 2px solid var(--link);
-    padding: 0.625em 1.125em;   /* em so the padding scales with the button text */
-    border-radius: var(--radius);
-    font-family: inherit;
-    font-size: 1rem;
-    cursor: pointer;
-}
-main > form button:hover,
-main > button:hover{
-    background-color: var(--teal);
-    color: var(--cream);
-}

@@ -1,35 +1,4 @@
 /* Portfolio page styles. Colors, fonts, header, nav, and footer live in main.css */
-/* Custom element #1: project-type badge (CSS for this element does not count toward the CSS limit) */
-
-#filters{
-    display: flex;
-    justify-content: center;   /* use flex-start for left */
-    flex-wrap: wrap;           /* wraps to a new line on small screens */
-    gap: var(--space-sm);
-    margin-bottom: var(--space-xl);
-}
-/* Descendant combinator: the filter buttons above the project grid */
-#filters button{
-    background-color: transparent;
-    color: var(--link);
-    border: 2px solid var(--link);
-    padding: 0.5em 1em;        /* em so the padding scales with the button text */
-    border-radius: var(--radius-pill);
-    font-family: inherit;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: 0.2s;
-}
-#filters button:hover{
-    background-color: var(--teal);
-    color: var(--cream);
-}
-#filters button.active{
-    background-color: var(--teal-dark);
-    color: var(--gold);
-    border-color: var(--teal-dark);
-}
-
 /* Project grid: min() lets a card shrink below 260px on very small phones */
 .grid{
     display: grid;
@@ -51,40 +20,23 @@
     display: flex;
     flex-direction: column;
 }
-.grid picture,
-.grid img{
-    display: block;
-    width: 100%;
-}
-.grid img{
-    height: 180px;
-    object-fit: cover;
-}
 
 /* Text spacing inside the card */
-.grid h3,
 .grid p{
     margin: var(--space-xs) var(--space-md) 0;
 }
-
-/* Button sits at the bottom of every card */
-.grid form{
-    margin-top: auto;
-    padding: var(--space-md);
-}
-.grid form button{
-    background-color: transparent;   /* buttons have a gray fill by default */
+/* "More information" navigates to a page, so it's a link styled to look like a button */
+.grid .more-info{
+    margin: auto var(--space-md) var(--space-md);   /* auto on top pushes it to the bottom of the card */
+    align-self: flex-start;                          /* only as wide as its text */
     color: var(--cream);
     border: 2px solid var(--cream);
     padding: 0.625em 1.125em;
     border-radius: var(--radius);
-    font-family: inherit;
-    font-size: 1rem;
-    cursor: pointer;
+    text-decoration: none;
 }
-.grid form button:hover{
+.grid .more-info:hover{
     background-color: var(--teal);
-    color: var(--cream);
 }
 
 /* Project type tag: em so the pill scales with the text it sits in */
@@ -96,4 +48,8 @@ project-type{
     background-color: var(--teal);
     font-size: 0.85em;
     font-weight: bold;
+}
+/* Card titles link to each project page: cream stays readable on the dark teal cards */
+.grid h3 a{
+    color: var(--cream);
 }

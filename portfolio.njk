@@ -5,67 +5,21 @@ title: Portfolio | DJZ Studios
 styles:
   - portfolio.css
 ---
-    <main>
-        <h1>My Portfolio</h1>
-        <section id="filters">
-            <button type="button">Latest</button>
-            <button type="button">Film</button>
-            <button type="button">Photography</button>
-            <button type="button">Tech</button>
-        </section>
+  <main>
+    <h1>My Portfolio</h1>
 
-        <section class="grid">
-             
-            <h2>Featured Projects</h2>
+    <section class="grid">
+        <h2>Projects</h2>
 
-            <article>
-                <a href="project1.html">
-                    <picture>
-                        <source srcset="images/project1-thumb.webp" type="image/webp">
-                        <img src="images/project1-thumb.jpg" alt="Screenshot of Project 1 home screen" width="250">
-                    </picture>
-                </a>
-                <h3>Project 1 Title</h3>
-                <p><project-type>Tech</project-type> <span> Date:</span></p>
-                <p>One-line summary of the project.</p>
-                <form action="project1.html" method="get">
-                    <button type="submit">More information</button>
-                </form>
-            </article>
-
-             <article>
-                <a href="project2.html">
-                    <picture>
-                        <source srcset="images/project2-thumb.webp" type="image/webp">
-                        <img src="images/project2-thumb.jpg" alt="Screenshot of Project 2 home screen" width="250">
-                    </picture>
-                </a>
-                <h3>Project 2 Title</h3>
-                <p><project-type>Film</project-type> <span> Date:</span></p>
-                <p>One-line summary of the project.</p>
-                <form action="project2.html" method="get">
-                    <button type="submit">More information</button>
-                </form>
-            </article>
-
-             <article>
-                <a href="project3.html">
-                    <picture>
-                        <source srcset="images/project3-thumb.webp" type="image/webp">
-                        <img src="images/project3-thumb.jpg" alt="Screenshot of Project 3 home screen" width="250">
-                    </picture>
-                </a>
-                <h3>Project 3 Title</h3>
-                <p> <project-type>Photography</project-type> <span> Date:</span></p>
-                <p>One-line summary of the project.</p>
-                <form action="project3.html" method="get">
-                    <button type="submit">More information</button>
-                </form>
-            </article>
-
-        </section>
-        
-
-
-    </main>
+        {% for project in projects %}
+        <article>
+            <h3>{{ project.title }}</h3>
+            <p><project-type>{{ project.type }}</project-type> {{ project.when }}</p>
+            <p>{{ project.summary }}</p>
+            <a class="more-info" href="project-{{ project.slug }}.html"
+            aria-label="More information about {{ project.title }}">More information</a>
+        </article>
+        {% endfor %}
+    </section>
+</main>
         
