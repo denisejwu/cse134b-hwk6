@@ -158,6 +158,4 @@ I gave an AI assistant the `loadCommit()` method from `repo-panel.js` with the a
 4. Test the HTTP-error path: in the Console, run `document.querySelector("repo-panel")._repo = "denisejwu/does-not-exist"` and click **Check for updates**. The Console should show `GitHub API error: 404`, and the panel should show the friendly error message.
 5. If `parseLatestCommit()` gets its own file, test it with fake data: a normal commit, a multi-line message (only the first line should come back), an empty array, and a commit missing `author.date` (the last two should throw the same error as now).
 
-## Extra credit
 
-<!-- Optional. If completed: link to the deployed single-page app, and point to the form's submit handler, the method, headers, and body passed to fetch(), and the code that updates the result. Explain what would happen without preventDefault(). Delete this section if you skip the extra credit. -->
