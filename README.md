@@ -79,8 +79,6 @@ The **Hide commit message** button above the panel hides or shows the commit mes
 
 ### 2. Testing and Failure Recovery
 
-<!-- TODO: Run the 4 tests yourself on the deployed site and check that each paragraph matches what you saw. -->
-
 I tested the component on the deployed [Trinity project page](https://cse134-hwk6.netlify.app/project-trinity.html). To block the request, I opened DevTools, went to the **Network** tab, and changed **No throttling** to **Offline**. To turn JavaScript off, I used **Disable JavaScript** from the DevTools command menu (Ctrl+Shift+P).
 
 **When the request succeeded:** The panel first said "Checking GitHub for updates..." and then showed "Last updated:" with the date of the newest commit, "Latest commit:" with its message, and "Checked at" with the time. This is handled by the `try` block in `loadCommit()` in `repo-panel.js`. It fetches the newest commit, checks that the response is OK, and writes the date and message into the panel.
