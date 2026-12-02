@@ -1,0 +1,13 @@
+# Netlify settings for this site. Settings here override the Netlify dashboard.
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+# Serve the pages exactly as Eleventy builds them.
+# Netlify's "Pretty URLs" post-processing rewrote links like portfolio.html to /portfolio,
+# so the deployed pages no longer matched a build of this repository.
+[build.processing]
+  skip_processing = true
+
+[build.processing.html]
+  pretty_urls = false
