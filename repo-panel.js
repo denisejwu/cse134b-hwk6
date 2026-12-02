@@ -12,7 +12,7 @@ class RepoPanel extends HTMLElement {
         }
         this._messageEl.hidden = this.hasAttribute("compact");
     }
-    
+
 
     connectedCallback(){
         this.render();
@@ -23,28 +23,28 @@ class RepoPanel extends HTMLElement {
         this._repo = this.getAttribute("repo");   // e.g. "denisejwu/COGS123-trinketTrading"
         this.replaceChildren();                     // removes the no-JavaScript fallback
 
-        // 1. an <h2> heading that says "Code on GitHub"
         const heading = document.createElement("h2");
         heading.textContent = "Code on GitHub";
         this.appendChild(heading);
-        // 2. this._updatedEl: a <p> that will show when the code was last updated
+
         this._updatedEl = document.createElement("p");
         this.appendChild(this._updatedEl);
-        // 3. this._messageEl: a <p> that will show the latest commit message
+
         this._messageEl = document.createElement("p");
         this.appendChild(this._messageEl);
-        // 4. a link (<a>) that says "View the code on GitHub" and goes to "https://github.com/" + this._repo
+
         const link = document.createElement("a");
         link.href = `https://github.com/${this._repo}`;
         link.textContent = "View the code on GitHub";
         link.target = "_blank";
         this.appendChild(link);
-        // 5. this._button: a <button type="button"> that says "Check for updates"
+
         this._button = document.createElement("button");
         this._button.type = "button";
         this._button.textContent = "Check for updates";
         this.appendChild(this._button);
-        // 6. this._statusEl: a <p> with role="status" for loading/success/error messages
+
+        // role="status" makes screen readers announce loading, success, and error messages
         this._statusEl = document.createElement("p");
         this._statusEl.setAttribute("role", "status");
         this.appendChild(this._statusEl);
@@ -55,24 +55,21 @@ class RepoPanel extends HTMLElement {
     }
 
     async loadCommit(){
-        // 1. set the status to "Checking GitHub for updates..." and disable the button
         this._statusEl.textContent = "Checking GitHub for updates...";
         this._button.disabled = true;
 
         try{
             const response = await fetch(`https://api.github.com/repos/${this._repo}/commits?per_page=1`);
 
-            // 2. if the response is NOT ok, throw an Error that includes response.status
+            // fetch() only rejects on network errors, so HTTP errors like 404 or 403 are checked here
             if (!response.ok) {
                 throw new Error(`GitHub API error: ${response.status}`);
             }
 
             const data = await response.json();
-            const latest = data[0];   // the list's first item is the newest commit
+            const latest = data[0];   // GitHub lists commits newest first
 
-            // 3. check that latest?.commit?.message AND latest?.commit?.author?.date are both strings,
-            //    otherwise throw an Error("Expected a commit message and date in the response.")
-
+            // Check the fields we use before changing the page
             if (typeof latest?.commit?.message !== "string" || typeof latest?.commit?.author?.date !== "string") {
                 throw new Error("Expected a commit message and date in the response.");
             }
@@ -80,20 +77,17 @@ class RepoPanel extends HTMLElement {
             const date = new Date(latest.commit.author.date);
             this._updatedEl.textContent = "Last updated: " + date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
-            // 4. show the commit message's FIRST LINE in this._messageEl, starting with "Latest commit: "
-            //    hint: latest.commit.message.split("\n")[0]
+            // Show only the first line, since commit messages can have a longer body
             const firstLine = latest.commit.message.split("\n")[0];
             this._messageEl.textContent = "Latest commit: " + firstLine;
 
-            // 5. set the status to "Checked at " + the current time: new Date().toLocaleTimeString()
+            // The time makes each update different, so screen readers announce it again
             this._statusEl.textContent = "Checked at " + new Date().toLocaleTimeString();
         }catch(error){
-            // 6. console.error the error, and set a friendly status like
-            //    "Couldn't reach GitHub. Check your connection and try again."
             console.error(error);
             this._statusEl.textContent = "Couldn't reach GitHub. Check your connection and try again.";
         }finally{
-            // 7. re-enable the button
+            // Runs on every path, so the button never stays disabled
             this._button.disabled = false;
         }
     }
@@ -105,7 +99,7 @@ const toggle = document.querySelector("#details-toggle");
 const panel = document.querySelector("repo-panel");
 const modeKey = "repo-panel-mode";
 
-// copy loadMode() and saveMode() from HW5 (they only use modeKey, so they work as-is)
+// localStorage can throw (for example, when storage is blocked), so both helpers catch errors
 function loadMode(){
   try{
     return localStorage.getItem(modeKey);
@@ -123,9 +117,6 @@ function saveMode(mode){
 }
 
 
-// copy applyMode(mode) from HW5, changing:
-//   panel stays panel, compactButton becomes toggle,
-//   "Show details" / "Hide details" become "Show commit message" / "Hide commit message"
 function applyMode(mode){
   if(mode === "compact"){
     panel.setAttribute("compact", "");
@@ -137,19 +128,13 @@ function applyMode(mode){
 }
 
 if (toggle && panel) {
-    // copy the rest of your HW5 page code here:
-    //   let currentMode = ...   (start "expanded", switch to "compact" if loadMode() says so)
-    //   applyMode(currentMode);
-    //   toggle.hidden = false;
-    //   toggle.addEventListener("click", ...)  (flip currentMode, applyMode, saveMode)
-    
     let currentMode = "expanded";
       if(loadMode() === "compact"){
         currentMode = "compact";
     }
     applyMode(currentMode);
-    toggle.hidden = false;
-    
+    toggle.hidden = false;   // the button only works with JavaScript, so it starts hidden in the HTML
+
     toggle.addEventListener("click", function(){
         currentMode = (currentMode === "expanded") ? "compact" : "expanded";
         applyMode(currentMode);
