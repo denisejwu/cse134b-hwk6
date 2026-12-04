@@ -156,4 +156,13 @@ I gave an AI assistant the `loadCommit()` method from `repo-panel.js` with the a
 4. Test the HTTP-error path: in the Console, run `document.querySelector("repo-panel")._repo = "denisejwu/does-not-exist"` and click **Check for updates**. The Console should show `GitHub API error: 404`, and the panel should show the friendly error message.
 5. If `parseLatestCommit()` gets its own file, test it with fake data: a normal commit, a multi-line message (only the first line should come back), an empty array, and a commit missing `author.date` (the last two should throw the same error as now).
 
+## Extra credit
 
+**Project Search, a single-page app:** https://cse134-hwk6.netlify.app/explore.html
+
+A visitor searches my projects by keyword, opens one project's details, and can share either view by URL, such as [explore.html?keyword=ux](https://cse134-hwk6.netlify.app/explore.html?keyword=ux) or [explore.html?project=trinity](https://cse134-hwk6.netlify.app/explore.html?project=trinity). All the code is in `explore.js`, and the page is `explore.njk`.
+
+- **Submit handler:** `searchForm.addEventListener("submit", ...)`. It calls `event.preventDefault()`, reads and trims the keyword, requires at least 2 letters, and then calls `goTo()` to put the keyword in the URL and run the search.
+- **Method, headers, and body:** `searchKeyword()` calls `fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ inputs: { keyword } }) })`, where `ENDPOINT` is `https://api.oq-134b.site/validate-inputs`. It checks `response.ok` and that `data.inputs.keyword` is a string. If anything fails, the status says "Error fetching data. Please try again later." and the Search button is turned back on in `finally`, so the visitor can retry.
+- **Updating the result:** after the server answers, `searchKeyword()` downloads `projects.json`, keeps the projects that contain the keyword **the server returned** (`data.inputs.keyword`), and builds one card per match, or shows "No results found" when nothing matches. `showProject()` fills in the detail view. `showViewForUrl()` reads the URL with `URLSearchParams`, so a shared link or a refresh opens the same view. It also runs on `popstate`, so Back and Forward restore the previous view and the keyword in the search box.
+- **Without `preventDefault()`:** the browser would submit the form the normal way and load `explore.html?keyword=...` as a new page. The whole page would reload, the `fetch()` already in progress would be cancelled, and the results would only appear because the reloaded page runs the search again from the URL. That means a full reload and a second request instead of updating one part of the page, so it would no longer be a single-page app.

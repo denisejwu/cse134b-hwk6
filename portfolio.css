@@ -1,4 +1,12 @@
 /* Portfolio page styles. Colors, fonts, header, nav, and footer live in main.css */
+
+/* "Search my projects" line under the page heading */
+.search-link{
+    text-align: center;
+}
+.search-link a{
+    color: var(--link);
+}
 /* Project grid: min() lets a card shrink below 260px on very small phones */
 .grid{
     display: grid;

@@ -1,0 +1,66 @@
+/* Project Search page. The result cards reuse the .grid card styles from portfolio.css */
+
+main > h1,
+#search,
+#results-heading,
+#detail-view{
+    max-width: 50rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 var(--space-md);
+}
+
+/* Label, field, and button on one row; they wrap on narrow screens */
+#search-form{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+}
+#search-form input{
+    flex: 1 1 12rem;
+    border: 2px solid var(--field-border);
+    background-color: var(--field-bg);
+    color: var(--field-text);
+}
+#search-form input,
+#search-form button{
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0.5rem;
+    border-radius: var(--radius);
+}
+#search-form button{
+    background-color: transparent;
+    color: var(--link);
+    border: 2px solid var(--link);
+    padding: 0.5em 1em;
+    border-radius: var(--radius);
+    font: inherit;
+    cursor: pointer;
+}
+#search-form button:hover{
+    background-color: var(--teal);
+    color: var(--cream);
+}
+#search-form button:disabled{
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Status line: reserve its height so the page doesn't jump when the text changes */
+#status{
+    min-height: 1.5em;
+}
+
+/* Detail view */
+#detail-view{
+    padding-bottom: var(--space-xl);
+}
+#back-link,
+#detail-link{
+    color: var(--link);
+}
+#detail-meta{
+    font-style: italic;
+}

@@ -1,0 +1,47 @@
+---
+permalink: explore.html
+layout: layouts/base.njk
+title: Project Search | DJZ Studios
+styles:
+  - portfolio.css
+  - explore.css
+scripts:
+  - explore.js
+---
+<main>
+  <h1>Project Search</h1>
+
+  <section id="search">
+    <p>Search my projects by keyword, such as "UX", "game", or "research". You can also <a href="portfolio.html">browse all projects</a>.</p>
+
+    <noscript>
+      <p>Search needs JavaScript. <a href="portfolio.html">Browse all projects</a> instead.</p>
+    </noscript>
+
+    <form id="search-form">
+      <label for="keyword">Keyword</label>
+      <input type="search" id="keyword" name="keyword" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- Loading, error, and validation messages -->
+    <p id="status" role="status"></p>
+  </section>
+
+  <!-- View 1: search results. URL: explore.html?keyword=... -->
+  <section id="results-view" hidden>
+    <h2 id="results-heading">Results</h2>
+    <!-- JavaScript adds one <article> per matching project here -->
+    <div id="results-list" class="grid"></div>
+  </section>
+
+  <!-- View 2: one project's details. URL: explore.html?project=... -->
+  <section id="detail-view" hidden>
+    <a id="back-link" href="explore.html">← Back to results</a>
+    <h2 id="detail-title"></h2>
+    <p id="detail-meta"></p>
+    <p id="detail-summary"></p>
+    <ul id="detail-list"></ul>
+    <a id="detail-link" href="portfolio.html">See the full project page</a>
+  </section>
+</main>
